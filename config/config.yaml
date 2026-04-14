@@ -1,0 +1,39 @@
+server:
+  port: ":9002"
+
+defaults:
+  version: "1.0.0"
+  domain: "beckn.one:deg:ev-charging"
+  country_code: "IND"
+  city_code: "std:080"
+  bpp_id: "mock-bpp.ev-charging.example.com"
+  bpp_uri: "http://mock-bpp:9002"
+
+callback:
+  enabled: true
+  # Simulated processing delay before sending the on_* callback (ms)
+  delay_ms: 500
+  # HTTP client timeout for the callback POST (ms)
+  timeout_ms: 10000
+  # ONIX adapter BPP caller base URL
+  # Callback goes to: {base_uri}/bpp/caller/on_{action}
+  base_uri: "http://localhost:8002"
+  # Per-action enable/disable (omit an action to default to enabled)
+  actions:
+    discover: true
+    search: true
+    select: true
+    init: true
+    confirm: true
+    status: true
+    track: true
+    cancel: true
+    update: true
+    rating: true
+    support: true
+
+# Optional: path to a JSON file with static response overrides per action.
+# If an action key exists in the file it overrides dynamic generation.
+# Example format: { "search": { "message": {...} } }
+overrides:
+  file: ""
